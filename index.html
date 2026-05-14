@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#010A13">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Riftbound Scorekeeper</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23091428'/><text x='16' y='23' font-size='20' text-anchor='middle'>⚔</text></svg>">
+<style>
+@import url(https://fonts.googleapis.com/css2?family=Beaufort+for+LoL:wght@400;500;700;900&family=Spiegel:wght@400;500;700&display=swap);
+:root{--bg:#010A13;--bg2:#091428;--bg3:#1A2A3A;--card:#0A1428;--gold:#C89B3C;--gl:#F0E6D2;--gh:#DFBD69;--blue:#0397AB;--bd:#005A82;--cyan:#0AC8B9;--red:#C84C3C;--rdk:#8B2020;--green:#36FF7C;--gdk:#1E8C48;--text:#F0E6D2;--txt2:#A09B8C;--muted:#5B5A56;--brd:#2C2B27;--rad:8px;--display:"Beaufort for LoL",serif;--body:Spiegel,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+.app{max-width:100%;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.header{background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:2px solid var(--gold);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.hl{display:flex;align-items:center;gap:8px}
+.hi{width:32px;height:32px;background:linear-gradient(135deg,var(--gold),var(--gh));border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:var(--bg);flex-shrink:0}
+.ht{font-family:var(--display);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:1px;color:var(--gold)}
+.hs{font-size:10px;color:var(--txt2);letter-spacing:1px}
+.bi{width:34px;height:34px;border:1px solid var(--brd);background:var(--bg3);border-radius:var(--rad);color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;transition:all .2s;flex-shrink:0}
+.bi:active{transform:scale(.92)}.h{display:none!important}
+.bp{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold),var(--gh));border:none;border-radius:var(--rad);color:var(--bg);font-family:var(--display);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:2px;cursor:pointer;transition:all .2s}
+.bp:active{transform:scale(.97);opacity:.9}
+.bp:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.bs{padding:10px 20px;background:transparent;border:1px solid var(--gold);border-radius:var(--rad);color:var(--gold);font-family:var(--display);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all .2s}
+.bs:active{background:rgba(200,155,60,.1)}.bsm{padding:8px 14px;font-size:12px}
+.lobby{flex:1;display:flex;flex-direction:column;padding:20px 16px;gap:16px;align-items:center;justify-content:flex-start;overflow-y:auto;min-height:0}
+.lc{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:24px;width:100%;max-width:420px;position:relative;overflow:hidden;margin-top:auto;margin-bottom:auto}
+.lc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--blue),var(--gold))}
+.lt{font-family:var(--display);font-size:22px;font-weight:900;text-transform:uppercase;text-align:center;letter-spacing:3px;color:var(--gold);margin-bottom:16px}
+.ld{text-align:center;color:var(--txt2);font-size:14px;margin-bottom:16px;line-height:1.5}
+.fg{margin-bottom:14px}
+.fl{font-family:var(--display);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--txt2);margin-bottom:6px;display:block}
+.fi{width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--brd);border-radius:var(--rad);color:var(--text);font-size:16px;font-family:var(--body);transition:border-color .2s;outline:none}
+.fi:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(200,155,60,.15)}
+.fs{width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--brd);border-radius:var(--rad);color:var(--text);font-size:16px;font-family:var(--body);outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23C89B3C' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.fs:focus{border-color:var(--gold)}
+.pl{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.pe{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg);border:1px solid var(--brd);border-radius:var(--rad)}
+.pe .d{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.pe .nm{flex:1;font-size:14px}
+.rv{width:26px;height:26px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.rv:active{color:var(--red);background:rgba(200,76,60,.1)}
+.ar{display:flex;gap:8px}.ar .fi{flex:1}
+.gs{flex:1;display:flex;flex-direction:column;padding:0;overflow:hidden;position:relative}
+.mtb{display:flex;border-bottom:1px solid var(--brd);background:var(--bg3)}
+.mtb button{flex:1;padding:10px;border:none;background:transparent;color:var(--txt2);font-family:var(--display);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all .2s;border-bottom:2px solid transparent}
+.mtb button.a{border-bottom-color:var(--gold);color:var(--gold);background:var(--bg2)}
+.tt{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.ttp{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.ttp.p1{transform:rotate(180deg)}
+.ttp .nb{display:flex;align-items:center;justify-content:center;gap:8px;padding:3px 10px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;height:28px;flex-shrink:0}
+.ttp .nb .d{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.ttp .sa{padding:2px 8px;overflow:hidden;flex:1;display:flex;flex-direction:column;align-items:center}
+.ttp .sd{font-family:var(--display);font-weight:900;font-size:clamp(38px,15vw,76px);line-height:1;margin:0}
+.ttp .vl{font-size:9px;color:var(--txt2);text-transform:uppercase;letter-spacing:2px;margin-bottom:1px}
+.ttp .pt{width:65%;max-width:220px;height:4px;background:var(--bg3);border-radius:3px;overflow:hidden;margin:1px 0 4px;flex-shrink:0}
+.ttp .pt div{height:100%;border-radius:3px;transition:width .3s ease}
+.ttp .bdr{display:flex;gap:3px;margin-top:1px;min-height:14px;flex-wrap:wrap;justify-content:center;flex-shrink:0}
+.ttp .bdr .bdg{font-size:8px;padding:1px 6px;border-radius:8px;font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.ttp .pbr{display:flex;gap:6px;width:92%;max-width:340px;flex-shrink:0;padding:6px 8px 6px;align-self:center}
+.ttp .pbr button{flex:1;padding:16px 0;border:none;border-radius:10px;font-family:var(--display);font-weight:700;font-size:clamp(18px,5.5vw,26px);cursor:pointer;transition:all .1s;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.ttp .pbr button:active{transform:scale(.93);opacity:.8}
+.ttp .pbr button:disabled{opacity:.35;transform:none}
+.ttp .pbc{background:linear-gradient(180deg,var(--blue),var(--bd));color:white}
+.ttp .pbh{background:linear-gradient(180deg,var(--gdk),#145C32);color:white}
+.ttp .pbm{background:linear-gradient(180deg,#5B2020,#3A1010);color:var(--muted)}
+.ttc{flex-shrink:0;background:var(--bg2);border-top:2px solid var(--brd);border-bottom:2px solid var(--brd);padding:5px 10px;display:flex;align-items:center;justify-content:space-between;gap:4px;height:46px;z-index:10}
+.ttc .gv{font-size:11px;color:var(--txt2);font-family:var(--display);font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.ttc .gv span{color:var(--gold);font-weight:700;font-size:13px}
+.ttc .gt{font-size:10px;color:var(--muted)}
+.ttc .gt span{color:var(--cyan);font-weight:700}.gib{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--brd)}
+.gv{font-family:var(--display);font-weight:700;font-size:14px;color:var(--txt2);letter-spacing:1px}
+.gv span{color:var(--gold);font-size:16px}
+.gt{font-size:12px;color:var(--muted)}
+.gt span{color:var(--cyan);font-weight:700}
+.sb{display:flex;flex-direction:column;gap:6px;padding:8px;flex:1;overflow-y:auto}
+.psc{background:var(--card);border:1px solid var(--brd);border-radius:10px;overflow:hidden}
+.psc.w{border-color:var(--gold);box-shadow:0 0 20px rgba(200,155,60,.3);animation:pg 1.5s ease-in-out infinite}
+@keyframes pg{0%,100%{box-shadow:0 0 15px rgba(200,155,60,.2)}50%{box-shadow:0 0 25px rgba(200,155,60,.4)}}
+.psc.at{border-color:var(--cyan)}
+.pt{padding:10px 14px;display:flex;align-items:center;gap:10px}
+.pd{width:14px;height:14px;border-radius:50%;flex-shrink:0;border:2px solid transparent}
+.pn{font-family:var(--display);font-weight:700;font-size:16px;flex:1;letter-spacing:.5px}
+.ps{font-family:var(--display);font-weight:900;font-size:28px;color:var(--gold);min-width:40px;text-align:center}
+.pb{height:4px;background:var(--bg3);margin:0 14px 8px;border-radius:2px;overflow:hidden}
+.pbi{height:100%;border-radius:2px;transition:width .4s ease;background:linear-gradient(90deg,var(--gold),var(--gh))}
+.pa{display:flex;padding:0 14px 10px;gap:6px}
+.pa button{flex:1;padding:10px;border:none;border-radius:var(--rad);font-family:var(--display);font-weight:700;font-size:20px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+.pa button:active{transform:scale(.94)}
+.pa button:disabled{opacity:.3;transform:none;cursor:default}
+.bc{background:linear-gradient(180deg,var(--blue),var(--bd));color:white}
+.bh{background:linear-gradient(180deg,var(--gdk),#145C32);color:white}
+.bm{background:linear-gradient(180deg,#5B2020,#3A1010);color:var(--muted);font-size:16px}
+.pbad{display:flex;gap:4px;flex-wrap:wrap;padding:0 14px 10px;min-height:22px}
+.bdg{font-size:10px;padding:2px 8px;border-radius:10px;font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.bhb{background:rgba(54,255,124,.12);color:var(--green);border:1px solid rgba(54,255,124,.25)}
+.bcb{background:rgba(3,151,171,.12);color:var(--cyan);border:1px solid rgba(3,151,171,.25)}
+.mo{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(1,10,19,.85);display:none;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(4px);padding:20px}
+.mo.a{display:flex}
+.mc{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:32px 24px;max-width:400px;width:100%;text-align:center;position:relative;overflow:hidden;animation:mi .3s ease}
+@keyframes mi{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.mc::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gh),var(--gold))}
+.micon{font-size:64px;margin-bottom:12px}
+.mt{font-family:var(--display);font-weight:900;font-size:28px;text-transform:uppercase;letter-spacing:3px;color:var(--gold);margin-bottom:8px}
+.mn{font-family:var(--display);font-weight:700;font-size:20px;margin-bottom:16px}
+.md{font-size:14px;color:var(--txt2);margin-bottom:24px;line-height:1.5}
+.mb{display:flex;flex-direction:column;gap:10px}
+.bnav{display:flex;padding:8px;gap:8px;background:var(--bg2);border-top:1px solid var(--brd)}
+.bnav button{flex:1;padding:12px;border:1px solid var(--brd);background:var(--bg3);border-radius:var(--rad);color:var(--txt2);font-family:var(--display);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:all .2s}
+.bnav button:active{border-color:var(--gold);color:var(--gold)}
+.lp{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--bg);z-index:200;display:none;flex-direction:column}
+.lp.a{display:flex}
+.lh{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--brd);background:var(--bg2)}
+.lht{font-family:var(--display);font-weight:700;font-size:16px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.lb{flex:1;overflow-y:auto;padding:12px 16px}
+.le{padding:8px 0;border-bottom:1px solid var(--brd);font-size:13px;line-height:1.4;color:var(--txt2)}
+.le .tm{color:var(--muted);font-size:11px;margin-right:8px}
+.lempty{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
+@media(max-width:360px){.ht{font-size:14px}.ttp .sd{font-size:clamp(40px,13vw,60px)}}
+@media(min-height:800px){.ttp .br button{padding:20px 0}}
+.ttp .szn{display:flex;flex-direction:column;align-items:center;width:100%}.ttp .bzn{flex:1;display:flex;align-items:center;justify-content:center;width:100%}button{touch-action:manipulation}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header class="header">
+<div class="hl"><div class="hi">⚔</div><div><div class="ht">Riftbound</div><div class="hs">Scorekeeper</div></div></div>
+<button class="bi" id="btnLog">📋</button>
+</header>
+<div class="lobby" id="lobby">
+<div class="lc">
+<div class="lt">⚔ New Game</div>
+<p class="ld">Track victory points for <em>Riftbound</em>, the League of Legends TCG.</p>
+<div class="fg"><label class="fl">Game Mode</label><select class="fs" id="gm">
+<option value="tabletop">🧑‍🤝‍🧑 Tabletop (2 Players)</option>
+<option value="duel">1v1 Duel — 8 VP</option>
+<option value="match">1v1 Match — 8 VP</option>
+<option value="ffa3">3P Skirmish — 8 VP</option>
+<option value="ffa4">4P War — 8 VP</option>
+<option value="magma">2v2 Magma — 11 VP</option>
+<option value="custom">Custom</option>
+</select></div>
+<div class="fg h" id="cv"><label class="fl">Victory Score</label><input class="fi" type="number" id="cvi" value="8" min="1" max="99"></div>
+<div class="fg"><label class="fl">Players</label><div class="pl" id="pl"></div><div class="ar"><input class="fi" type="text" id="np" placeholder="Name..." maxlength="20"><button class="bs bsm" id="apb">+ Add</button></div></div>
+<button class="bp" id="sgb" disabled>Add Players</button>
+</div>
+</div>
+<div class="gs h" id="gs">
+<div class="mtb"><button id="tabTT" class="a">🧑‍🤝‍🧑 Tabletop</button><button id="tabTR">📋 Turn</button></div>
+<div id="tv" class="tt"></div>
+<div id="trv" class="h" style="flex:1;display:flex;flex-direction:column">
+<div class="gib"><div class="gv">Victory: <span id="dvs">8</span></div><div class="gt">Turn: <span id="dt">—</span></div></div>
+<div class="sb" id="sb"></div>
+</div>
+</div>
+<div class="bnav h" id="bnav">
+<button id="bPrev">⬅ Prev</button>
+<button id="bNew">⟳ New</button>
+<button id="bNext">Next ➡</button>
+</div>
+</div>
+<div class="mo" id="vm">
+<div class="mc">
+<div class="micon">👑</div>
+<div class="mt">Victory!</div>
+<div class="mn" id="vn">—</div>
+<div class="md" id="vd"></div>
+<div class="mb"><button class="bp" id="mng">New Game</button><button class="bs" id="mrm">Rematch</button></div>
+</div>
+</div>
+<div class="lp" id="lpn">
+<div class="lh"><div class="lht">📋 Match Log</div><button class="bi" id="clL" style="border:none;width:auto;padding:0 8px">✕</button></div>
+<div class="lb" id="lbd"></div>
+</div>
+<script>
+const S={p:'lobby',m:'tabletop',v:8,pl:[],tn:0,t:0,l:[],vw:'tt'};
+const C=['#0397AB','#36FF7C','#C84C3C','#C89B3C','#9B59B6','#E68A2E','#0AC8B9','#F0E6D2'];
+const M={tabletop:{n:2,v:8},duel:{n:2,v:8},match:{n:2,v:8},ffa3:{n:3,v:8},ffa4:{n:4,v:8},magma:{n:4,v:11},custom:{n:2,v:8}};
+function $(s){if(s[0]==='#')return document.getElementById(s.slice(1));return document.querySelector(s)};
+function T(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function esc(s){return s.replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})}
+function rpl(){var c=$('#pl');c.innerHTML='';S.pl.forEach(function(p,i){var d=document.createElement('div');d.className='pe';d.innerHTML='<div class="d" style="background:'+p.c+'"></div><div class="nm'+(i===0?' you':'')+'">'+esc(p.n)+'</div><button class="rv">✕</button>';d.querySelector('.rv').onclick=function(){S.pl.splice(i,1);rpl()};c.appendChild(d)});usb()}
+function ap(){var i=$('#np');var n=i.value.trim();if(!n||S.pl.length>=8)return;if(S.pl.some(function(p){return p.n.toLowerCase()===n.toLowerCase()})){i.value='';return}S.pl.push({n:n,sc:0,c:C[S.pl.length%C.length],h:0,cq:0});i.value='';i.blur();rpl()}
+function usb(){var m=M[$('#gm').value];var b=$('#sgb');b.disabled=S.pl.length<m.n;b.textContent=S.pl.length<m.n?'Need '+(m.n-S.pl.length)+' more':'Start ('+S.pl.length+')'}
+function sg(){var mk=$('#gm').value;var m=M[mk];S.m=mk;S.vw='tt';S.v=mk==='custom'?Math.max(1,parseInt($('#cvi').value)||8):m.v;S.tn=0;S.t=1;S.l=[];S.p='playing';S.pl.forEach(function(p){p.sc=0;p.h=0;p.cq=0});S.l.push({text:(S.m==='tabletop'?'TT game':'Game')+' started',time:T()});rg();$('#lobby').classList.add('h');$('#gs').classList.remove('h');$('#tabTT').classList.add('a');$('#tabTR').classList.remove('a');$('#tv').classList.remove('h');$('#trv').classList.add('h');$('#bnav').classList.add('h');rTT()}
+function sp(idx,m){if(S.p!=='playing')return;var p=S.pl[idx];if(!p||p.sc>=S.v)return;p.sc++;if(m==='h')p.h++;else p.cq++;S.l.push({text:(m==='h'?'Hold':'Conquer')+' → '+p.n,time:T()});reR();if(p.sc>=S.v){S.p='finished';setTimeout(function(){sv(idx)},300)}}
+function up(idx){if(S.p!=='playing')return;var p=S.pl[idx];if(!p||p.sc<=0)return;p.sc--;S.l.push({text:'Undo — '+p.n+' ('+p.sc+')',time:T()});reR()}
+function nt(){if(S.p!=='playing')return;S.tn=(S.tn+1)%S.pl.length;S.t++;S.l.push({text:'Turn '+S.t+': '+S.pl[S.tn].n,time:T()});reR()}
+function pt(){if(S.p!=='playing')return;S.tn=(S.tn-1+S.pl.length)%S.pl.length;S.t=Math.max(1,S.t-1);S.l.push({text:'Prev → '+S.pl[S.tn].n,time:T()});reR()}
+function sv(idx){var p=S.pl[idx];$('#vn').textContent=p.n;$('#vd').textContent='Reached '+p.sc+'/'+S.v+' VP!';$('#vm').classList.add('a')}
+function rtl(){$('#vm').classList.remove('a');$('#lpn').classList.remove('a');S.p='lobby';S.pl=[];S.tn=0;S.t=0;S.l=[];$('#lobby').classList.remove('h');$('#gs').classList.add('h');$('#bnav').classList.add('h');rpl()}
+function rm(){$('#vm').classList.remove('a');$('#lpn').classList.remove('a');var m=M[S.m];S.v=S.m==='custom'?(m?m.v:8):m.v;S.tn=0;S.t=1;S.l=[];S.p='playing';S.pl.forEach(function(p){p.sc=0;p.h=0;p.cq=0});S.l.push({text:'Rematch!',time:T()});reR()}
+function reR(){if(S.vw==='tt')rTT();else rTR()}
+function rTT(){
+  document.querySelector('.header').style.display='none';
+  document.querySelector('.mtb').style.display='none';
+  var tv=$('#tv');tv.innerHTML='';
+  if(S.pl.length<2)return;
+  var p1=S.pl[0],p2=S.pl[1];
+  var pct1=Math.min(p1.sc/S.v*100,100),pct2=Math.min(p2.sc/S.v*100,100);
+  var w1=S.p==='finished'&&p1.sc>=S.v,w2=S.p==='finished'&&p2.sc>=S.v;
+  var dis=S.p!=='playing';
+  function mkSec(p,i){
+    var pct=Math.min(p.sc/S.v*100,100);
+    var won=S.p==='finished'&&p.sc>=S.v;
+    var sec=document.createElement('div');sec.className='ttp'+(i===0&&S.m==='tabletop'?' p1':'');
+    sec.style.background='linear-gradient(135deg,'+p.c+'15,transparent 80%)';
+    sec.innerHTML='<div class="nb"><div class="d" style="background:'+p.c+'"></div>'+esc(p.n)+(won?' 👑':'')+'</div><div class="sa"><div class="szn"><div class="vl">Victory Points</div><div class="sd" style="color:'+p.c+'">'+p.sc+'<span style="font-size:30%;color:var(--txt2);vertical-align:super">/'+S.v+'</span></div><div class="pt"><div style="width:'+pct+'%;background:'+p.c+'"></div></div><div class="bdr">'+(p.cq>0?'<span class="bdg bcb">⚔️ x'+p.cq+'</span>':'')+(p.h>0?'<span class="bdg bhb">🏛️ x'+p.h+'</span>':'')+'</div></div><div class="bzn"><div class="pbr"><button class="pbc" '+(dis?'disabled':'')+'>⚔️+1</button><button class="pbh" '+(dis?'disabled':'')+'>🏛️+1</button><button class="pbm">-1</button></div></div></div>';var btns=sec.querySelectorAll('.pbr button');
+    btns[0].onclick=function(){sp(i,'cq')};
+    btns[1].onclick=function(){sp(i,'h')};
+    btns[2].onclick=function(){up(i)};
+    return sec;
+  }
+  tv.appendChild(mkSec(p1,0));
+  var cc=document.createElement('div');cc.className='ttc';
+  var tp=S.pl[S.tn];
+  cc.innerHTML='<button id="ttPrev" style="background:var(--bg3);border:1px solid var(--brd);border-radius:4px;color:var(--txt2);padding:4px 8px;font-family:var(--display);font-size:11px;cursor:pointer;letter-spacing:1px">⬅</button><div class="gv">VP: <span>'+S.v+'</span></div><div class="gt">Turn: <span>'+(S.t+' - '+(tp?tp.n:'-'))+'</span></div><button id="logBtnT" style="background:var(--bg3);border:1px solid var(--brd);border-radius:4px;color:var(--txt2);padding:4px 8px;font-family:var(--display);font-size:11px;cursor:pointer;text-transform:uppercase;letter-spacing:1px">📋</button><button id="ttNext" style="background:var(--bg3);border:1px solid var(--brd);border-radius:4px;color:var(--txt2);padding:4px 8px;font-family:var(--display);font-size:11px;cursor:pointer;letter-spacing:1px">➡</button>';
+  tv.appendChild(cc);
+  document.getElementById('logBtnT').onclick=function(){sl()};
+  document.getElementById('ttPrev').onclick=function(){if(S.p==='playing'){S.tn=(S.tn-1+S.pl.length)%S.pl.length;S.t=Math.max(1,S.t-1);S.l.push({text:'⬅ Prev → '+S.pl[S.tn].n,time:T()});reR()}};
+  document.getElementById('ttNext').onclick=function(){if(S.p==='playing'){S.tn=(S.tn+1)%S.pl.length;S.t++;S.l.push({text:'➡ Next → '+S.pl[S.tn].n,time:T()});reR()}};
+  tv.appendChild(mkSec(p2,1));
+}
+function rTR(){$('#dvs').textContent=S.v;var tp=S.pl[S.tn];$('#dt').textContent=S.t+' — '+(tp?tp.n:'—');var sb=$('#sb');sb.innerHTML='';S.pl.forEach(function(p,i){var pct=Math.min(p.sc/S.v*100,100);var it=i===S.tn&&S.p==='playing';var w=S.p==='finished'&&p.sc>=S.v;var d=document.createElement('div');d.className='psc'+(w?' w':'')+(it?' at':'');var dis=S.p!=='playing';d.innerHTML='<div class="pt"><div class="pd" style="background:'+p.c+'"></div><div class="pn">'+esc(p.n)+(w?' 👑':'')+'</div><div class="ps">'+p.sc+'</div></div><div class="pb"><div class="pbi" style="width:'+pct+'%"></div></div><div class="pa"><button class="bc" '+(dis?'disabled':'')+'>⚔️</button><button class="bh" '+(dis?'disabled':'')+'>🏛️</button><button class="bm" '+(dis||p.sc<=0?'disabled':'')+'>−</button></div><div class="pbad">'+(p.cq>0?'<span class="bdg bcb">⚔️ ×'+p.cq+'</span>':'')+(p.h>0?'<span class="bdg bhb">🏛️ ×'+p.h+'</span>':'')+'</div></div>';var btns=d.querySelectorAll('.pa button');btns[0].onclick=function(){sp(i,'cq')};btns[1].onclick=function(){sp(i,'h')};btns[2].onclick=function(){up(i)};sb.appendChild(d)})}
+function rg(){if(S.vw==='tt'){document.querySelector('.header').style.display='none';document.querySelector('.mtb').style.display='none';rTT()}else rTR()}
+function sl(){var b=$('#lbd');b.innerHTML='';if(S.l.length===0)b.innerHTML='<div class="lempty">No events</div>';else{S.l.forEach(function(e){var d=document.createElement('div');d.className='le';d.innerHTML='<span class="tm">'+e.time+'</span> '+e.text;b.appendChild(d)});b.scrollTop=b.scrollHeight}$('#lpn').classList.add('a')}
+document.getElementById('gm').addEventListener('change', function(){$('#cv').classList.toggle('h',document.getElementById('gm').value!=='custom');usb()});
+document.getElementById('apb').addEventListener('touchend',function(e){e.preventDefault();ap();},{passive:false});
+document.getElementById('apb').addEventListener('click',ap);
+document.getElementById('np').addEventListener('keydown', function(e){if(e.key==='Enter'){e.preventDefault();ap()}});
+document.getElementById('sgb').addEventListener('click', sg);
+document.getElementById('bNext').addEventListener('click', nt);
+document.getElementById('bPrev').addEventListener('click', pt);
+document.getElementById('bNew').addEventListener('click', rtl);
+document.getElementById('btnLog').addEventListener('click', sl);
+document.getElementById('clL').addEventListener('click', function(){document.getElementById('lpn').classList.remove('a')});
+document.getElementById('mng').addEventListener('click', rtl);
+document.getElementById('mrm').addEventListener('click', rm);
+document.getElementById('tabTT').addEventListener('click', function(){S.vw='tt';document.getElementById('tabTT').classList.add('a');document.getElementById('tabTR').classList.remove('a');document.getElementById('tv').classList.remove('h');document.getElementById('trv').classList.add('h');document.getElementById('bnav').classList.add('h');rTT()});
+document.getElementById('tabTR').addEventListener('click', function(){S.vw='tr';document.getElementById('tabTR').classList.add('a');document.getElementById('tabTT').classList.remove('a');document.getElementById('tv').classList.add('h');document.getElementById('trv').classList.remove('h');document.getElementById('bnav').classList.remove('h');rTR()});
+rpl();
+</script>
+</body>
+</html>
